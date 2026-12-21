@@ -17,6 +17,8 @@
 - Back any other claim that something works with the command that ran and what it
   printed.
 - Write math outside docstrings as plain text: `theta = |phi|`, `sigma^2`.
+- Write relative file paths relative to the current working directory, so that the
+  terminal can open them.
 - Give options with one recommendation and its reason.
 - Keep the user's words apart from your reading: "You decided … My reading is …".
 - Propose lasting feedback as an edit to the project's `AGENTS.md`, and to the shared
@@ -80,8 +82,6 @@
 - Run a script longer than five lines from a file in the scratch directory, not as a
   heredoc or `python -c`.
 - Change project files with the edit and write tools, not `sed -i` or `cat > file`.
-- Give each shell command one purpose: no setup, edit, run and cleanup chained together.
-- Read no secret files (`.env*`, `*key*`, `*token*`, `*password*`, `*credential*`).
 - Search with `rg` (files: `rg --files -g '<glob>'`), never `find` or `grep -r`. Start in
   the narrowest directory that can hold the answer, never `~`, `/` or a data directory.
 - Give every search and every command that may run long a timeout (`timeout 60 …`). If
@@ -89,6 +89,8 @@
 - Don't chain `find`, `grep`, `head` and `tail` in one pipeline. Run one search, read the
   result, then run the next one.
 - A search that returns nothing is an answer: don't repeat it with a wider path.
+- Give each shell command one purpose: no setup, edit, run and cleanup chained together.
+- Read no secret files (`.env*`, `*key*`, `*token*`, `*password*`, `*credential*`).
 
 ## Git
 - Commit only when `AGENTS.md`, the user or a skill the user started says so; otherwise
