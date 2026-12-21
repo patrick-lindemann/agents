@@ -25,9 +25,10 @@ IDs are `C1, C2 …` for correctness and `S1, S2 …` for structure.
    and after. Read the project's `AGENTS.md` and the title and description of the pull
    request, if there is one. Done when the diff range and the file list are fixed.
 
-2. **Review.** Start two `reviewer-strong` subagents at the same time. Give each the
-   diff range, the file list, the user's focus and decisions, and the finding form
-   above. Leave out the author's reasoning.
+2. **Review.** Start two `reviewer-strong` agents with the `Agent` tool in one
+   message. They run in the background; collect each result with
+   `get_subagent_result`. Give each the diff range, the file list, the user's focus
+   and decisions, and the finding form above. Leave out the author's reasoning.
    - C reads `~/agents/skills/review-code/rubrics/correctness.md`;
    - S reads `~/agents/skills/review-code/rubrics/structure.md`.
 

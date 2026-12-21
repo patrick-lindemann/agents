@@ -35,8 +35,9 @@ area the work touches.
 ## Steps
 
 1. **Read.** Read the existing specs of the area, and the code that the work touches.
-   For a big spec, give large reading to `fact-finder` subagents (middle tier, medium
-   effort), each with a narrow question; check every claim they return against the code.
+   For a big spec, give large reading to `fact-finder` agents started with the `Agent`
+   tool, each with a narrow question; collect each result with `get_subagent_result`
+   and check every claim they return against the code.
    Done when every fact that the spec will state about the code is checked and cited by
    file and line.
 

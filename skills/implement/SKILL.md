@@ -65,7 +65,8 @@ the project's `AGENTS.md` and the rules in `~/agents/rules/`.
    Done when the packages and each check command and what it printed are in the report.
 
 2. **Packages.** For each package, in order, and only once the one before is finished:
-   1. **Build.** Start an `implementer` subagent (strong tier, medium effort). It reads
+   1. **Build.** Start an `implementer` agent with the `Agent` tool and collect its
+      result with `get_subagent_result`. It reads
       the package, the concept and the code it touches, builds the package, and adds or
       updates the tests of changed behaviour. It shows each acceptance criterion with
       the command and what it printed. Done when every criterion is shown or marked as
@@ -76,7 +77,7 @@ the project's `AGENTS.md` and the rules in `~/agents/rules/`.
 
 3. **Review.** Once every package is closed, run the skill "review-code",
    argument `stage`, on the diff of the stage since its starting commit, together with
-   uncommitted changes. Give the findings to an implementer subagent: continue the last
+   uncommitted changes. Give the findings to an `implementer` agent: resume the last
    one, or start one with the report. It answers each finding: fixed, rejected with the
    reason, or left to the user. Check the fixes, run the checks, and commit the fixes or
    list their files. Done when every finding has an answer in "Review of the stage" and
@@ -91,7 +92,7 @@ the project's `AGENTS.md` and the rules in `~/agents/rules/`.
    the findings left to the user and the other points left to the user, the most
    consequential first. Where several are of one kind, group them into one question.
    Record each answer in the report beside its point. An answer that changes code
-   inside the stage goes to an implementer subagent, then through the checks and a
+   inside the stage goes to an `implementer` agent, then through the checks and a
    commit as in step 3; any other goes into "Points left to the user" as open. Then ask
    the user to review the stage. Done when every point has an answer or is marked open.
 

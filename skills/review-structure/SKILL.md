@@ -16,7 +16,8 @@ optionally a focus. For a diff, the reviewer also reads the code the diff touche
 
 ## Steps
 
-1. **Review.** Start one `reviewer-strong` subagent. Give it the scope, the focus, and
+1. **Review.** Start one `reviewer-strong` agent with the `Agent` tool and collect
+   its result with `get_subagent_result`. Give it the scope, the focus, and
    `~/agents/skills/review-structure/rubric.md` to read and follow. For a scope of a few
    files, do the review yourself. Done when the report of the rubric has returned.
 

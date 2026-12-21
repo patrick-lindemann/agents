@@ -14,7 +14,8 @@ Arguments: the material (a path, or "this discussion") and optionally a focus.
 
 ## Steps
 
-1. **Review.** Start one `reviewer-strong` subagent. Its brief gives the material, the
+1. **Review.** Start one `reviewer-strong` agent with the `Agent` tool and collect
+   its result with `get_subagent_result`. Its brief gives the material, the
    sources to check it against (code, spec, rules), the user's decisions on it with
    their dates, the focus, and the finding form below. Leave out the author's
    reasoning. Without a focus, it checks by material:

@@ -17,11 +17,11 @@ can keep working. Write as section Communication of `~/agents/rules/shared/commo
 
 ## Roles
 
-| Role | Does | Tier | Effort |
-|---|---|---|---|
-| you, the coordinating agent | plan, check, compare | strong | high; `xhigh` for a survey |
-| `paper-reader` | reads one paper or one repository | middle | medium |
-| `code-checker` | checks released code against its paper | strong | high |
+| Role | Does | Effort |
+|---|---|---|
+| you, the coordinating agent | plan, check, compare | high; `xhigh` for a survey |
+| `paper-reader` | reads one paper or one repository | medium |
+| `code-checker` | checks released code against its paper | high |
 
 ## Steps
 
@@ -29,8 +29,8 @@ can keep working. Write as section Communication of `~/agents/rules/shared/commo
    criteria for including a paper. Done when this is in the chat.
 
 2. **Search and read.** Search arXiv, OpenReview, conference proceedings, the authors'
-   code and its documentation. Start one `paper-reader` subagent per paper or
-   repository. Each returns claims, numbers and code facts, each with its source:
+   code and its documentation. Start one `paper-reader` agent with the `Agent` tool
+   per paper or repository, and collect each result with `get_subagent_result`. Each returns claims, numbers and code facts, each with its source:
    section, table, figure, or file and line at a commit. Done when every candidate is read, or excluded with the
    reason.
 
@@ -44,12 +44,13 @@ can keep working. Write as section Communication of `~/agents/rules/shared/commo
 
    Done when every field is filled, or marked as unknown.
 
-4. **Released code.** Where the implementation matters, start a `code-checker` subagent
-   that compares the released code with the paper: components switched off, defaults
-   that differ, indices or shapes that do not match. Done when each difference cites the code
+4. **Released code.** Where the implementation matters, start a `code-checker` agent
+   with the `Agent` tool that compares the released code with the paper: components
+   switched off, defaults that differ, indices or shapes that do not match. Collect its
+   result with `get_subagent_result`. Done when each difference cites the code
    at a commit and the paper's section.
 
-5. **Verify.** Check the claims of the subagents against their sources. Done when every
+5. **Verify.** Check the claims of the agents against their sources. Done when every
    claim has a source or is marked unverified, and the sources are kept apart from your
    judgement.
 
