@@ -1,7 +1,7 @@
 ---
 name: fact-finder
 description: "Finds facts in the code for a spec or a review and cites each by file and line. Answers one narrow question; changes nothing."
-tier: middle
+model: alias/balanced
 effort: medium
 tools: read, search
 ---

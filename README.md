@@ -16,9 +16,10 @@ By default, the script installs for every harness whose command is on `PATH` or 
 config directory exists; `--harness claude,codex,pi` selects them explicitly. It
 installs git hooks that rerun it after every pull. Rerun it manually after adding,
 removing or renaming a skill or a role, or after changing a role or a skill's
-frontmatter; rule changes need no reinstall. Roles run on the session's model; to pin a
-tier to a model on one machine, add it to the git-ignored `models.local.json`, for
-example `{"claude": {"cheap": "haiku"}}`, and rerun the script.
+frontmatter; rule changes need no reinstall. In Pi, roles use the `model: alias/<name>` of their file. In Claude Code and Codex,
+roles run on the session's model; to pin an alias to a model on one machine, add it to the
+git-ignored `models.local.json`, for example `{"claude": {"alias/fast": "haiku"}}`, and
+rerun the script.
 
 ## Post-edit checks
 

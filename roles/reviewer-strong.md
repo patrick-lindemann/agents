@@ -1,7 +1,7 @@
 ---
 name: reviewer-strong
 description: "Strong-tier reviewer for the review-code, review-spec and review-structure skills, and the reviewer of each stage in the implement skill: reviews code, a spec, workplan, benchmark, report or research from a brief and a rubric, harshly and on its own. Changes no file."
-tier: strong
+model: alias/strong
 effort: high
 tools: read, search, commands, web
 ---

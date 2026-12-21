@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: "Implementer of one work package for the implement skill: builds it to the spec, shows each acceptance criterion, and answers the stage review."
-tier: strong
+model: alias/strong
 effort: medium
 tools: all
 ---

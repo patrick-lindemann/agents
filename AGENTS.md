@@ -12,11 +12,11 @@ copies. Nothing in it is specific to one machine.
   kind of code (`tests.md`, `cli.md`, …).
 - `skills/`: skills, see `skills/README.md`. Write them for every harness: no tool name
   of one harness, only the words its "Harness words" table maps.
-- `roles/`: the subagent roles, one neutral file each: `name`, `description`, `tier`
-  (strong, middle, cheap), `effort`, `tools` (`all`, or groups of read, search,
+- `roles/`: the subagent roles, one neutral file each: `name`, `description`, `model`
+  (`alias/strong`, `alias/balanced` or `alias/fast`), `effort`, `tools` (`all`, or groups of read, search,
   commands, web, edit).
-- `models.local.json` (git-ignored, optional): models for the tiers on this machine; see
-  `skills/README.md`. Without it, every role runs on the session's model.
+- `models.local.json` (git-ignored, optional): models for the aliases on Claude and Codex; see
+  `skills/README.md`. Without it, those roles run on the session's model.
 - `adapters/`: the code that connects each harness to the rules, one folder per harness
   named after its own terms. `adapters/codex/hooks/`: the Codex hooks that load the
   rules. `adapters/pi/extensions/rules/` loads the rules in Pi.

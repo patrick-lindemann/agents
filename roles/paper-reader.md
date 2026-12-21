@@ -1,7 +1,7 @@
 ---
 name: paper-reader
 description: "Reads one paper or one code repository for the research skill and returns its claims, numbers and code facts, each with its source."
-tier: middle
+model: alias/balanced
 effort: medium
 tools: read, search, commands, web
 ---

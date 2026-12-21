@@ -53,24 +53,26 @@ tables below map their words to each harness.
   | start a `role` subagent | the Agent tool, `subagent_type: role` | spawn the custom agent `role` | the `subagent` tool, `agent: role` |
   | the user runs `/x` | `/x` | `$x` | `/skill:x` |
 
-- **Tiers.** A subagent role names a tier (strong, middle, cheap) and an effort, not a
+- **Models.** A subagent role names a model alias (`alias/strong`, `alias/balanced`,
+  `alias/fast`) and an effort, not a
   model. By default every role runs on the session's model at its effort, so the repository
-  names no model and needs no update when the models change. To pin a tier on one
+  names no model and needs no update when the models change. Pi passes
+  the alias on to `pi-model-aliases`. To pin an alias on Claude or Codex on one
   machine, write the git-ignored `models.local.json` and run `install.py`:
-  `{"claude": {"cheap": "haiku"}, "pi": {"middle": "openai-codex/gpt-6.1-terra"}}`. A
-  tier without an entry stays on the session's model.
+  `{"claude": {"alias/fast": "haiku"}}`. An alias without an entry stays on the session's
+  model.
 - **Roles.** The skills name their subagents by role. Each role is one file in
-  `~/agents/roles/` with a tier, an effort and tool groups; `scripts/install.py` turns it
+  `~/agents/roles/` with a model, an effort and tool groups; `scripts/install.py` turns it
   into an agent definition per harness:
 
-  | Role | Used by | Tier | Effort | Tools |
+  | Role | Used by | Model | Effort | Tools |
   |---|---|---|---|---|
-  | `reviewer-strong` | `review-code`, `review-spec`, `review-structure`, and the stage review in `implement` | strong | high | read, search, commands, web; no edits |
-  | `implementer` | `implement` | strong | medium | all |
-  | `fact-finder` | `spec`, any skill | middle | medium | read, search |
-  | `locator` | any skill | cheap | low | read, search |
-  | `paper-reader` | `research` | middle | medium | read, search, commands, web |
-  | `code-checker` | `research` | strong | high | read, search, commands, web |
+  | `reviewer-strong` | `review-code`, `review-spec`, `review-structure`, and the stage review in `implement` | `alias/strong` | high | read, search, commands, web; no edits |
+  | `implementer` | `implement` | `alias/strong` | medium | all |
+  | `fact-finder` | `spec`, any skill | `alias/balanced` | medium | read, search |
+  | `locator` | any skill | `alias/fast` | low | read, search |
+  | `paper-reader` | `research` | `alias/balanced` | medium | read, search, commands, web |
+  | `code-checker` | `research` | `alias/strong` | high | read, search, commands, web |
 
   Codex has no tool list per agent: a role without edits is told to change no file, and
   runs in the parent's sandbox. In Pi, a role with web tools runs in the background by

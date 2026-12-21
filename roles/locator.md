@@ -1,7 +1,7 @@
 ---
 name: locator
 description: "Finds files, definitions and uses, or collects log lines, and returns their paths and lines. Mechanical lookups only; changes nothing."
-tier: cheap
+model: alias/fast
 effort: low
 tools: read, search
 ---

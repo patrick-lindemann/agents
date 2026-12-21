@@ -1,7 +1,7 @@
 ---
 name: code-checker
 description: "Checks the released code of a paper against the paper for the research skill: components switched off, differing defaults, mismatched indices or shapes."
-tier: strong
+model: alias/strong
 effort: high
 tools: read, search, commands, web
 ---

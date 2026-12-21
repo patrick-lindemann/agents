@@ -22,8 +22,9 @@ _CONFIG_DIRS = {
     "codex": Path(os.environ.get("CODEX_HOME") or _HOME_DIR / ".codex"),
     "pi": Path(os.environ.get("PI_CODING_AGENT_DIR") or _HOME_DIR / ".pi" / "agent"),
 }
-# Optional and git-ignored: {"<harness>": {"<tier>": "<model>"}}. A tier without an entry
-# runs on the session's model.
+# Optional and git-ignored: {"<harness>": {"alias/<name>": "<model>"}}, for the harnesses that
+# do not know model aliases. Pi uses the alias as it is. An alias without an entry runs on the
+# session's model.
 _MODELS_FILE = _REPO_DIR / "models.local.json"
 
 # The neutral tool groups of a role, per harness. `all` omits the tool list.
@@ -66,7 +67,7 @@ class Arguments(argparse.Namespace):
 class _Role:
     name: str
     description: str
-    tier: str
+    model: str
     effort: str
     tools: tuple[str, ...]
     body: str
@@ -379,7 +380,7 @@ def _build_roles(outdir: Path, harnesses: Sequence[str]) -> None:
         for stale_file in agents_dir.iterdir():
             stale_file.unlink()
         for role in roles:
-            model = models.get(harness, {}).get(role.tier) or None
+            model = role.model if harness == "pi" else models.get(harness, {}).get(role.model) or None
             match harness:
                 case "claude":
                     text, suffix = _render_claude_role(role, model), ".md"
@@ -401,7 +402,7 @@ def _load_roles() -> list[_Role]:
             _Role(
                 name=_require_field(fields, "name", role_file),
                 description=_require_field(fields, "description", role_file),
-                tier=_require_field(fields, "tier", role_file),
+                model=_require_field(fields, "model", role_file),
                 effort=_require_field(fields, "effort", role_file),
                 tools=tuple(tool.strip() for tool in tools),
                 body=body.lstrip("\n"),
