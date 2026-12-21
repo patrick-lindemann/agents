@@ -82,6 +82,13 @@
 - Change project files with the edit and write tools, not `sed -i` or `cat > file`.
 - Give each shell command one purpose: no setup, edit, run and cleanup chained together.
 - Read no secret files (`.env*`, `*key*`, `*token*`, `*password*`, `*credential*`).
+- Search with `rg` (files: `rg --files -g '<glob>'`), never `find` or `grep -r`. Start in
+  the narrowest directory that can hold the answer, never `~`, `/` or a data directory.
+- Give every search and every command that may run long a timeout (`timeout 60 …`). If
+  it times out, narrow the path; don't raise the limit.
+- Don't chain `find`, `grep`, `head` and `tail` in one pipeline. Run one search, read the
+  result, then run the next one.
+- A search that returns nothing is an answer: don't repeat it with a wider path.
 
 ## Git
 - Commit only when `AGENTS.md`, the user or a skill the user started says so; otherwise
